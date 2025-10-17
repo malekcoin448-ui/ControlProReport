@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النظام الحالي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes borderAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Almarai', sans-serif;
+            background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* شبكة خلفية متحركة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+        }
+
+        /* دوائر متوهجة */
+        body::after {
+            content: '';
+            position: fixed;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15), transparent 70%);
+            border-radius: 50%;
+            animation: pulse 8s infinite;
+            z-index: 0;
+        }
+
+        #page-wrapper {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border-radius: 40px;
+            padding: 60px;
+            max-width: 1700px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 40px 100px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: slideUp 1s ease-out;
+        }
+
+        .main-header-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 70px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 20px 60px rgba(99, 102, 241, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* خط متوهج متحرك */
+        .main-header-area::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            animation: shimmer 3s infinite;
+        }
+
+        /* خط علوي متحرك */
+        .main-header-area::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #6366f1);
+            background-size: 200% 100%;
+            animation: borderAnimation 3s linear infinite;
+        }
+
+        .main-header-area .logo {
+            max-width: 220px;
+            height: auto;
+            filter: brightness(0) invert(1) drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+            z-index: 1;
+        }
+
+        .main-header {
+            color: #ffffff;
+            font-size: 4.5em;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 3px;
+            z-index: 1;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        .section-container {
+            margin-bottom: 80px;
+            animation: slideUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .section-container:nth-child(2) { animation-delay: 0.2s; }
+        .section-container:nth-child(3) { animation-delay: 0.4s; }
+        .section-container:nth-child(4) { animation-delay: 0.6s; }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;
+            padding: 30px 50px;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            animation: shimmer 4s infinite;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--section-color), transparent, var(--section-color));
+            background-size: 200% 100%;
+            animation: borderAnimation 3s linear infinite;
+        }
+
+        .section-header.features {
+            --section-color: #10b981;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(5, 150, 105, 0.15));
+            box-shadow: 0 15px 50px rgba(16, 185, 129, 0.2);
+        }
+
+        .section-header.drawbacks {
+            --section-color: #ef4444;
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(220, 38, 38, 0.15));
+            box-shadow: 0 15px 50px rgba(239, 68, 68, 0.2);
+        }
+
+        .section-header.improvements {
+            --section-color: #3b82f6;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(37, 99, 235, 0.15));
+            box-shadow: 0 15px 50px rgba(59, 130, 246, 0.2);
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 2.8em;
+            font-weight: 800;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            z-index: 1;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            perspective: 1500px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideUp 0.6s ease-out forwards;
+            animation-delay: var(--animation-delay);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* توهج داخلي */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--card-glow), transparent);
+            opacity: 0;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .card:hover::before {
+            width: 400px;
+            height: 400px;
+            opacity: 0.15;
+        }
+
+        /* حد متوهج */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 25px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--card-color), transparent, var(--card-color));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.5),
+                0 0 50px var(--card-glow);
+            border-color: var(--card-color);
+        }
+
+        .card.feature { 
+            --card-color: #10b981;
+            --card-glow: rgba(16, 185, 129, 0.4);
+        }
+        .card.drawback { 
+            --card-color: #ef4444;
+            --card-glow: rgba(239, 68, 68, 0.4);
+        }
+        .card.improvement { 
+            --card-color: #3b82f6;
+            --card-glow: rgba(59, 130, 246, 0.4);
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 20px;
+            margin-top: 0;
+            font-size: 1.6em;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 18px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 4px;
+            background: var(--card-color);
+            border-radius: 4px;
+            transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 15px var(--card-glow);
+        }
+
+        .card:hover h3::after {
+            width: 100%;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 2;
+            font-size: 1.08em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        /* حماية من النسخ والتعديل */
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        * {
+            pointer-events: auto;
+        }
+
+        /* شريط تقدم متحرك */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899, #10b981);
+            background-size: 200% 100%;
+            animation: borderAnimation 3s linear infinite;
+            z-index: 9999;
+            width: 100%;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        @media (max-width: 1200px) {
+            .main-header { font-size: 3.5em; }
+            .cards-container { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+        }
+
+        @media (max-width: 768px) {
+            #page-wrapper { padding: 30px; border-radius: 25px; }
+            .main-header-area { flex-direction: column; padding: 30px; }
+            .main-header { font-size: 2.5em; margin: 20px 0; }
+            .main-header-area .logo { max-width: 150px; margin: 10px 0; }
+            .section-header { padding: 25px; }
+            .section-title { font-size: 2.2em; }
+            .cards-container { grid-template-columns: 1fr; gap: 25px; }
+        }
+
+        @media (max-width: 576px) {
+            .main-header { font-size: 2em; }
+            .section-title { font-size: 1.8em; }
+            .card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+    
+    <div id="page-wrapper">
+        <header class="main-header-area">
+            <img src="img/logo.jpg" alt="logo" class="logo">
+            <h1 class="main-header">النظــام الحالـي</h1>
+            <img src="img/logo1.jpg" alt="logo1" class="logo">
+        </header>
+
+        <div class="section-container">
+            <div class="section-header features">
+                <h2 class="section-title">المميزات</h2>
+            </div>
+             <div class="cards-container">
+                <div class="card feature" style="--animation-delay: 0.1s;">
+                    <h3>واجهة النظام الداخلية</h3>
+                    <p>امكانية تقسيم النظام من الداخل الى عدة صفحات و التحكم الكامل في كل جزء على حدى بشكل تلقائي بما يتناسب مع كل موظف .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.15s;">
+                    <h3>صفحة البلاغات </h3>
+                    <p>صفحة شاملة تعرض كافة تفاصيل البلاغ بشكل واضح و مرتب و الموارد المرتبطة في البلاغ .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.2s;">
+                    <h3>موقع البلاغ </h3>
+                    <p>اداة تقوم بتصحيح موقع البلاغ و التي لها اثر كبير في وصول مركبة الاسعاف الى موقع الحدث و بالتالي تحقيق زمن الاستجابة .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.25s;">
+                    <h3>المتابعة </h3>
+                    <p>يمكن تتبع مركبات الاسعاف من خلال جهاز التترا او من خلال الدورية الذكية و ظهورها على الخارطة بشكل واضح .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.3s;">
+                    <h3>الاحداثيات </h3>
+                    <p>سهولة استخراج احداثية البلاغ من النظام و ارسالها الى طاقم الاسعاف و الذي من شانه تقليل كمية التواصل مع المبلغ لمعرفة الموقع .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.35s;">
+                    <h3>معالم </h3>
+                    <p>اسماء المناطق والشوارع الرئيسية و محطات الميترو تكون واضحة و معروضة على الخارطة و ايضا بالامكان عرض معالم اخرى من داخل النظام .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.4s;">
+                    <h3>الشوارع الفرعية </h3>
+                    <p>يمكن الوصول الى شوارع الاحياء من داخل النظام عن طريق اختيار اسم المنطقة و بعد ذلك تظهر الشوارع المرتبطة في الحي بالحرف و الرقم .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.45s;">
+                    <h3>البحث </h3>
+                    <p>سهولة البحث عن اي بلاغ قديم من داخل النظام سواء كان عن طريق رقم المبلغ او رقم الحدث و يمكن الاختيار ما اذا كان بلاغ رئييسي ام فرعي .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.5s;">
+                    <h3>تتبع البلاغات </h3>
+                    <p>ظهور كافة البلاغات في العرض التي تكون قيد الانشاء قبل نزولها على منطقة الاختصاص و هذا يدعم سرعة انطلاقة مركبة الاسعاف و بالتالي تحقيق زمن الاستجابة .</p>
+                </div>
+                <div class="card feature" style="--animation-delay: 0.55s;">
+                    <h3>اصحاب السجلات الطبية </h3>
+                    <p>تم اضافة الاشخاص الذي لديهم سجلات طبية و امراض مزمنة و كذلك اصحاب الهمم مدونة في النظام مع موقعها الفعلي .</p>
+                </div>
+                 <div class="card feature" style="--animation-delay: 0.55s;">
+                    <h3>الارشفة </h3>
+                    <p>نظام ارشفة يبين تسلسل البلاغ فور بداية تدوين البلاغ الى حين الانتهاء من البلاغ و يبين كل التغييرات التي طراءت على البلاغ مع ذكر اسم المحرر و الوقت الزمني لكل شي .</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-header drawbacks">
+                <h2 class="section-title">العيوب</h2>
+            </div>
+           <div class="cards-container">
+                <div class="card drawback" style="--animation-delay: 0.1s;">
+                    <h3>احقية المستخدم </h3>
+                    <p>تغيير الأحقيات بشكل محدود بمعدل مرتين وبعد ذلك يجب على المستخدم الخروج بشكل نهائي من النظام و بعد ذلك الدخول .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.15s;">
+                    <h3>الانتقال بين الموارد</h3>
+                    <p>مشكلة عند عمل سكرول بين الموارد و خاصة عند فتح النظام و ظهور كافة الموارد .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>الخريطة </h3>
+                    <p>عدم توفرطبقات في الخرائط و انما نوع واحد (اقمار صناعية) و عدم وضوحها.</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>تفعيل الاسعاف</h3>
+                    <p>عند تفعيل مورد الاسعاف على بلاغ يمر بعدة مراحل كثيرة و في بعض الاحيان يتوقف على حالة واحد .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>الرسائل الخارجية و الداخلية</h3>
+                    <p>يتم تغيير وصف البلاغ بدون ظهر اشعار تم التعديل على موقع البلاغ و ايضا في بعض الاحيان يتم تغيير منطقة الاختصاص بعد فترة من غير اشعار مأمور الموجة.</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>مناطق الاختصاص </h3>
+                    <p>لا يوجد حدود مفصلة لمناطق اختصاص الاسعاف على الخريطة توضح مناطق اختصاص كل مورد اسعاف و خاصة في البلاغات المشتركة مع الجهات الاخرى .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>النظام</h3>
+                    <p>بطئ في النظام في بعض الاحيان و تكون استجابة النظام بطيئة مع وجود بعض الاخطاء وفي بعض الاحيان تتطلب وقت لحلها .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>استحداث النقاط</h3>
+                    <p>عدم المقدرة على اضافة موارد اسعاف في حال استحداث نقط جديدة او تغيير من منطقة الاختصاص .</p>
+                </div>
+                <div class="card drawback" style="--animation-delay: 0.2s;">
+                    <h3>المناطق المشتركة </h3>
+                    <p>لا يوجد نمط يوضح المناطق المشتركة بين القطاعات يسهل عملية اختيار مورد الاسعاف بدل من تحويل البلاغ الى منطقة الاختصاص .</p>
+                </div>
+            </div>
+        </div>
+        <div class="section-container">
+            <div class="section-header improvements">
+                <h2 class="section-title">التحسينات المقترحة</h2>
+            </div>
+           <div class="cards-container">
+                <div class="card improvement" style="--animation-delay: 0.1s;">
+                    <h3>مناطق الاختصاص </h3>
+                    <p>يتم اختيار مناطق الاختصاص من خارج النظام اثناء عملية تسجيل الدخول .</p>
+                </div>
+                <div class="card improvement" style="--animation-delay: 0.15s;">
+                    <h3>تحويل البلاغات </h3>
+                    <p>عدم قبول النظام بلاغ لا يوجد فيه وصف واضح او بدون احداثية .</p>
+                </div>
+                <div class="card improvement" style="--animation-delay: 0.2s;">
+                    <h3>ظهور البلاغات </h3>
+                    <p>اثناء عملية تغيير احقية المستخدم ظهور البلاغات بناء على مناطق اختصاص المختارة من قبل الاحقية السابقة .</p>
+                </div>
+                <div class="card improvement" style="--animation-delay: 0.25s;">
+                    <h3>طبقات الخرائط</h3>
+                    <p>وجود عدة طبقات للخرائط ويكون فيها خط فاصل يوضح حدود كل على قطاع و المناطق المشتركة .</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // منع الفحص والتعديل
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.addEventListener('keydown', e => {
+            if (e.key === 'F12' || 
+                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) ||
+                (e.ctrlKey && e.key === 'U')) {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // منع التحديد والنسخ
+        document.addEventListener('selectstart', e => e.preventDefault());
+        document.addEventListener('copy', e => e.preventDefault());
+    </script>
+</body>
+</html>
